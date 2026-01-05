@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Phong thư</title>
+    <style>
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #F8DAE9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Times New Roman", serif;
+        }
+
+        .envelope-container {
+            width: 50vw;
+            height: 35vw;
+            max-width: 600px;
+            max-height: 420px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Phong thư */
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background-color: #d32f2f;
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        /* Nắp phong thư */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 50%;
+            background-color: #b71c1c;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 1s;
+            z-index: 3;
+        }
+
+        /* Tờ giấy */
+        .letter {
+            position: absolute;
+            bottom: -100%;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background-color: #fff;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            transition: bottom 1s;
+            z-index: 2;
+        }
+
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .open .letter {
+            bottom: 5%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="envelope-container" onclick="openEnvelope()">
+    <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            anh yêu em
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEnvelope() {
+        document.querySelector('.envelope').classList.toggle('open');
+    }
+</script>
+
+</body>
+</html>
